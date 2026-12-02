@@ -28,12 +28,13 @@ cargo install espup espflash
 espup install
 . ~/export-esp.sh
 ```
+Set each board's PEER_MAC to the other board's MAC address.
+
 Then the commands:
 ```
-cd tx
-cargo run --release
+cd tx && cargo run --release   # board 1
+cd ../rx && cargo run --release   # board 2
 ```
-Set each board's PEER_MAC to the other board's MAC address.
 Flash tx onto one board and rx onto the other.
 
 ## Security note
@@ -41,7 +42,7 @@ The keys are fake demo keys. Real keys never belong in source code.
 
 ## What I learned
 From this project I learned the basic syntax of Rust, how things like variable declaration differ from languages like C, and the logic behind accounting for communication obstacles in my programs. 
-The most intersting part to me was when I ran into an issue while testing the dropped packet detection.
+The most interesting part to me was when I ran into an issue while testing the dropped packet detection.
 My first thought was to unplug the transmitter and plug it back in to simulate some dropped packets. 
 When I did so, the sequence number had reset to 0 and the dropped packets showed as 4,294,956,466.
 This is what gave me the idea to check for resets.
