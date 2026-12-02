@@ -45,6 +45,7 @@ From this project I learned the basic syntax of Rust, how things like variable d
 The most interesting part to me was when I ran into an issue while testing the dropped packet detection.
 My first thought was to unplug the transmitter and plug it back in to simulate some dropped packets. 
 When I did so, the sequence number had reset to 0 and the dropped packets showed as 4,294,956,466.
+That number came from 0 minus the last sequence number (10,829) minus 1 wrapped around in a u32.
 This is what gave me the idea to check for resets.
 So, I changed the packet from 4 bytes to 8 bytes, adding in a session ID that is randomized on startup.
 Now, the receiver can tell the difference between dropped packets and resets.
